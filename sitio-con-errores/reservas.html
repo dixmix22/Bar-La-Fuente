@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reservas · Bar La Fuente</title>
+    <meta name="description" content="Reserva tu mesa en el Bar La Fuente: indica fecha, hora y número de personas.">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+    <header>
+        <a href="index.html"><img src="img/logo.png" alt="Bar La Fuente, inicio" width="240" height="70"></a>
+        <a class="salto" href="#contenido">Saltar al contenido</a>
+        <nav aria-label="Principal">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="carta.html">Carta</a></li>
+                <li><a href="menu-del-dia.html">Menú del día</a></li>
+                <li><a href="bebidas.html">Bebidas</a></li>
+                <li><a href="raciones.html">Raciones</a></li>
+                <li><a href="alergenos.html">Alérgenos</a></li>
+                <li><a href="eventos.html">Eventos</a></li>
+                <li><a href="reservas.html" aria-current="page">Reservas</a></li>
+                <li><a href="trabaja.html">Trabaja con nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="faq.html">Preguntas</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="contenido">
+        <h1>Reservas</h1>
+        <form action="mailto:reservas@barlafuente.example" method="post">
+            <fieldset>
+                <legend>Tus datos</legend>
+                <p>
+                    <label for="nombre">Nombre Completo</label>
+                    <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+                </p>
+
+                <p><label for="email">Correo Electrónico</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
+                </p>
+                <p>
+                    <label for="telefono">Teléfono</label>
+                    <input type="tel" id="telefono" name="telefono" autocomplete="tel" pattern="[0-9]{9}"
+                        title="Nueve cifras, sin espacios" required>
+                </p>
+            </fieldset>
+            <fieldset>
+                <legend>Tu reserva</legend>
+                <p>
+                    <label for="fecha">Fecha</label>
+                    <input type="date" id="fecha" name="fecha" min="2026-12-01" required>
+                </p>
+                <p>
+                    <label for="hora">hora</label>
+                    <input type="time" id="hora" name="hora" min="09:00" max="23:00" step="1800" required>
+                </p>
+                <p>
+                    <label for="personas">Número de personas</label>
+                    <input type="number" id="personas" name="personas">
+                </p>
+
+
+                <p>
+                    <label for="interior">Interior</label>
+                    <input type="radio" id="interior" name="zona" value="interior" checked>
+                </p>
+                <p>
+                    <label for="terraza">Terraza</label>
+                    <input type="radio" id="terraza" name="zona" value="terraza" checked>
+                </p>
+
+                <p>
+                    <label for="turno">Turno</label>
+                    <select id="turno" name="turno" required>
+                        <option value="">Elige un turno</option>
+                        <option value="comida">Comida</option>
+                        <option value="Cena">Cena</option>
+                    </select>
+                </p>
+                <p>
+                    <label for="alergias">Alergias</label>
+                    <textarea id="alergias" name="alergias" rows="4" maxlength="500"></textarea>
+                </p>
+            </fieldset>
+            <p>
+                <label for="privacidad">He leído y acepto la política de
+                    privacidad</label>
+                <input type="checkbox" id="privacidad" name="privacidad" value="si" required>
+
+            </p>
+            <p>
+                <label for="newsletter">Quiero recibir notificaciones</label>
+                <input type="checkbox" id="newsletter" name="newsletter" value="si">
+            </p>
+            <p>
+                <button type="submit">Reservar</button>
+            </p>
+        </form>
+    </main>
+    <footer>
+        <p>Bar La Fuente · Calle del Olivo, 12 · 28901 Getafe</p>
+        <p><small>&copy; 2026 Bar La Fuente. Datos ficticios con fines formativos.</small></p>
+    </footer>
+</body>
+
+</html>

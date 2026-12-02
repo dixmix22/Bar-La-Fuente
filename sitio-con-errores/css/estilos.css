@@ -1,0 +1,428 @@
+/* Paleta de colores y esquema claro de la pagina. */
+:root {
+  color-scheme: light;
+  /* Colores reutilizables disponibles mediante la funcion var(). */
+  --crema: #fff3c4;
+  --granate: #8c2f39;
+  --dorado: #e0a526;
+  --marron: #2b2118;
+  --papel: #ffffff;
+  --borde: #cdbfa5;
+}
+
+/* Aplica el modelo de caja a todos los elementos. */
+* {
+  /* Incluye el relleno y el borde dentro del ancho y alto calculados. */
+  box-sizing: border-box;
+}
+
+/* Configuracion general del desplazamiento dentro del documento. */
+html {
+  /* Hace que los enlaces a anclas se desplacen suavemente. */
+  scroll-behavior: smooth;
+}
+
+/* Estilos base visibles en toda la pagina. */
+body {
+  /* Evita que el contenido quede por debajo de 320 px de ancho. */
+  min-width: 320px;
+  margin: 0;
+  background: var(--crema);
+  color: var(--marron);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+/* Contenedor superior con marca y navegacion. */
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  background: var(--granate);
+  border-bottom: 5px solid var(--dorado);
+}
+
+/* Enlace que contiene el logotipo del sitio. */
+header>a {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+/* Dimensiona la imagen del logotipo sin deformarla. */
+header>a img {
+  display: block;
+  width: min(240px, 60vw);
+  height: auto;
+}
+
+/* Define el area disponible para el menu de navegacion. */
+nav {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Organiza los elementos del menu en una fila flexible. */
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Presenta cada enlace de navegacion como un boton. */
+nav a {
+  display: block;
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.35rem;
+  color: var(--papel);
+  font-family: Arial, sans-serif;
+  font-size: 0.93rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 2px 5px rgb(43 33 24 / 25%);
+  /* Anima los cambios visuales al pasar el puntero o enfocar el enlace. */
+  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+/* Resalta el enlace al pasar el puntero, recibir foco o ser la pagina activa. */
+nav a:hover,
+nav a:focus-visible,
+nav a[aria-current="page"] {
+  background: var(--dorado);
+  color: var(--marron);
+  box-shadow: 0 4px 9px rgb(43 33 24 / 30%);
+  transform: translateY(-1px);
+}
+
+.salto {
+  position: absolute;
+  left: -9999px;
+}
+
+.salto:focus {
+  left: 1rem;
+  top: 1rem;
+  background: #fff;
+  padding: .5rem 1rem;
+}
+
+/* Contenedor central del contenido principal. */
+main {
+  /* Limita el ancho y mantiene margenes laterales responsivos. */
+  width: min(100% - 2rem, 1040px);
+  min-height: 55vh;
+  margin: 2rem auto;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background: var(--papel);
+  border: 1px solid var(--borde);
+  border-radius: 0.9rem;
+  box-shadow: 0 0.6rem 1.8rem rgb(43 33 24 / 10%);
+}
+
+/* Estilo comun para los titulos. */
+h1,
+h2,
+h3 {
+  color: var(--granate);
+  line-height: 1.2;
+}
+
+/* Titulo principal de cada pagina. */
+h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Titulos de seccion. */
+h2 {
+  margin: 2rem 0 0.8rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--dorado);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+}
+
+/* Subtitulo que aparece inmediatamente despues del titulo principal. */
+h1+h2 {
+  margin-top: -0.5rem;
+  border-bottom: 0;
+  text-align: center;
+}
+
+/* Espaciado vertical de los parrafos. */
+p {
+  margin: 0 0 1rem;
+}
+
+/* Bloque visual para textos destacados. */
+.destacado {
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 0.75rem;
+  padding: 0.65rem 1rem;
+  border-left: 4px solid var(--dorado);
+  border-radius: 0 0.4rem 0.4rem 0;
+  background: var(--crema);
+  font-weight: 700;
+}
+
+/* Estilo base de los enlaces dentro del contenido. */
+a {
+  color: var(--granate);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+/* Cambia el enlace al pasar el puntero sobre el. */
+a:hover {
+  color: var(--marron);
+  text-decoration-color: var(--dorado);
+}
+
+/* Indica mediante un contorno todos los controles que reciben el foco. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--dorado);
+  outline-offset: 3px;
+}
+
+/* Ajusta imagenes y video situados en areas principales. */
+main>img,
+figure img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem auto;
+  border: 4px solid var(--crema);
+  border-radius: 0.65rem;
+}
+
+/* Separa las figuras del resto del contenido. */
+figure {
+  margin: 1.5rem 0;
+}
+
+/* Estilo centralizado para la descripcion de una figura. */
+figcaption {
+  color: var(--marron);
+  font-style: italic;
+  text-align: center;
+}
+
+/* Sangria de las listas situadas directamente dentro de main. */
+main>ul {
+  padding-left: 1.5rem;
+}
+
+/* Destaca los elementos principales de esas listas. */
+main>ul>li {
+  margin-bottom: 1rem;
+  color: var(--granate);
+  font-weight: 700;
+}
+
+/* Devuelve un estilo normal a las listas anidadas. */
+main>ul ul {
+  padding-left: 1.5rem;
+  color: var(--marron);
+  font-weight: 400;
+}
+
+/* Tabla adaptable con bordes unidos. */
+table {
+  width: 100%;
+  margin: 1.25rem 0;
+  border-collapse: collapse;
+  border: 1px solid var(--borde);
+}
+
+/* Espaciado y bordes comunes para celdas y cabeceras. */
+th,
+td {
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--borde);
+  text-align: left;
+}
+
+/* Cabecera de tabla con alto contraste. */
+th {
+  background: var(--granate);
+  color: var(--papel);
+}
+
+/* Alterna el fondo de las filas pares para mejorar la lectura. */
+tbody tr:nth-child(even) {
+  background: var(--crema);
+}
+
+/* Centra el formulario y limita su anchura. */
+form {
+  max-width: 760px;
+  margin: 1.5rem auto 0;
+}
+
+/* Agrupa campos relacionados dentro del formulario. */
+fieldset {
+  margin: 0 0 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--borde);
+  border-radius: 0.65rem;
+}
+
+/* Titula visualmente cada grupo de campos. */
+legend {
+  padding: 0 0.5rem;
+  color: var(--granate);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/* Separa verticalmente los grupos de campos del formulario. */
+form p {
+  margin-bottom: 1rem;
+}
+
+/* Etiquetas descriptivas asociadas a los controles. */
+label {
+  display: inline-block;
+  margin: 0 0 0.35rem;
+  font-weight: 700;
+}
+
+/* Campos de texto, selectores y areas de texto compartidos. */
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+select,
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 2.7rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--borde);
+  border-radius: 0.35rem;
+  background: var(--papel);
+  color: var(--marron);
+  font: inherit;
+}
+
+/* Area de texto con altura inicial y redimensionado vertical. */
+textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+/* Define el tamano de casillas y botones de seleccion. */
+input[type="checkbox"],
+input[type="radio"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--granate);
+  vertical-align: middle;
+}
+
+/* Apariencia base de los botones. */
+button {
+  padding: 0.75rem 1.4rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: var(--granate);
+  color: var(--papel);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  /* Anima el fondo y el color al cambiar de estado. */
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+/* Inversion de colores del boton al pasar el puntero. */
+button:hover {
+  background: var(--dorado);
+  color: var(--marron);
+}
+
+/* Mantiene el reproductor de audio dentro de su contenedor. */
+audio {
+  display: block;
+  max-width: 100%;
+  margin: 1rem 0;
+}
+
+/* Zona final oscura con informacion del sitio. */
+footer {
+  padding: 1.5rem 1rem;
+  background: var(--marron);
+  color: var(--crema);
+  text-align: center;
+}
+
+/* Espaciado vertical de los parrafos del pie. */
+footer p {
+  margin: 0.3rem 0;
+}
+
+/* Distingue los enlaces dentro del pie con el color dorado. */
+footer a {
+  color: var(--dorado);
+}
+
+/* Hace visibles los enlaces del pie al pasar el puntero. */
+footer a:hover {
+  color: var(--papel);
+}
+
+/* Ajustes responsivos para pantallas estrechas. */
+@media (max-width: 640px) {
+  header {
+    gap: 0.5rem;
+  }
+
+  nav ul {
+    gap: 0.2rem;
+  }
+
+  nav a {
+    padding: 0.4rem 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  main {
+    width: min(100% - 1rem, 1040px);
+    margin: 0.75rem auto;
+    padding: 1.25rem 1rem;
+  }
+
+  table {
+    font-size: 0.9rem;
+  }
+
+  th,
+  td {
+    padding: 0.5rem;
+  }
+}
+
+/* Reduce o elimina las animaciones si el usuario lo configura asi. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    /* El desplazamiento deja de ser animado. */
+    scroll-behavior: auto;
+  }
+
+  /* Aplica una duracion casi inmediata a todas las transiciones. */
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms;
+  }
+}

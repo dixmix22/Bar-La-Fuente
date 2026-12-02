@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Eventos · Bar La Fuente</title>
+    <meta name="description"
+        content="Eventos del Bar La Fuente: fútbol en pantalla grande, música en directo y cata de vermut.">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+    <header>
+        <a href="index.html"><img src="img/logo.png" alt="Bar La Fuente, inicio" width="240" height="70"></a>
+        <a class="salto" href="#contenido">Saltar al contenido</a>
+        <nav aria-label="Principal">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="carta.html">Carta</a></li>
+                <li><a href="menu-del-dia.html">Menú del día</a></li>
+                <li><a href="bebidas.html">Bebidas</a></li>
+                <li><a href="raciones.html">Raciones</a></li>
+                <li><a href="alergenos.html">Alérgenos</a></li>
+                <li><a href="eventos.html" aria-current="page">Eventos</a></li>
+                <li><a href="reservas.html">Reservas</a></li>
+                <li><a href="trabaja.html">Trabaja con nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="faq.html">Preguntas</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="contenido">
+        <h1>Eventos</h1>
+
+        <table>
+            <tr>
+                <th>Día</th>
+                <th>Evento</th>
+            </tr>
+            <tr>
+                <td>Sábado 12:</td>
+                <td>fútbol en pantalla grande</td>
+            </tr>
+            <tr>
+                <td>Viernes 18:</td>
+                <td>música en directo</td>
+            </tr>
+            <tr>
+                <td>Domingo 20:</td>
+                <td>cata de vermut</td>
+            </tr>
+        </table>
+
+        <h2>Ambiente del bar</h2>
+        <audio controls>
+            <source src="media/ambiente.mp3" type="audio/ogg">
+            <p>Tu navegador no admite audio. <a href="media/ambiente.mp3">Descárgalo</a></p>
+        </audio>
+        <h2>Vídeo de presentación</h2>
+
+        <video controls width="900" height="100" poster="img/logo.png" preload="metadata">
+            <source src="media/presentacion.mp4" type="video/mp4">
+            <p>Tu navegador no puede reproducir este vídeo <a href="media/presentacion.mp4">Descárgalo.</a></p>
+        </video>
+        <h2>Partido en directo</h2>
+        <iframe src="https://www.youtube.example/embed/abc123" width="560" height="315"></iframe>
+        <blockquote><cite>"Aquí se come como en casa"</cite> - Un cliente</blockquote>
+    </main>
+    <footer>
+        <p>Bar La Fuente · Calle del Olivo, 12 · 28901 Getafe</p>
+        <p><small>&copy; 2026 Bar La Fuente. Datos ficticios con fines formativos.</small></p>
+    </footer>
+</body>
+
+</html>
